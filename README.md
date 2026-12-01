@@ -22,7 +22,7 @@ You can also set the chip type (CM108AH, CM119A, CM119B, CM108B, AIOC):
    
 Or directly the PID & VID :
 
-	python listener.py -v 0D8C -d 0012 AIOC -s COM7
+	python listener.py -v 0D8C -d 0012 -s COM7
    
 You can now use your TX software normally.
 
@@ -56,7 +56,7 @@ Vous pouvez également choisir le type de puce (CM108AH, CM119A, CM119B, CM108B,
    
 Ou directement paramètrer le PID et le VID :
 
-	python listener.py -v 0D8C -d 0012 AIOC -s COM7
+	python listener.py -v 0D8C -d 0012 -s COM7
    
 Lancer le script Python.
 Vous pouvez désormais utiliser votre logiciel TX comme d'habitude.
