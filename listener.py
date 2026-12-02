@@ -18,8 +18,47 @@ parser.add_argument("-s", "--serial", help="Serial port to use.")
 parser.add_argument("-g", "--gpio", default=3, help="GPIO pin to use. Can be: 1, 2, 3, 4. Defaults to 3.")
 parser.add_argument("-q", "--query_ms", default=5, help="Query delay in ms. Defaults to 5.")
 parser.add_argument("-n", "--no_message", action="store_true", help="PTT ON and PTT OFF messages")
+parser.add_argument("-l", "--list", action="store_true", help="List all compatible devices")
 
 args = parser.parse_args()
+
+if args.list:
+    for dev in hid.enumerate():
+        detected_device = ""
+
+        #C-Media chips
+        if dev['vendor_id'] == 0x0d8c:
+
+            if (dev['product_id'] > 0x0007) and (dev['product_id'] < 0x0010):
+                detected_device = "Legacy CM1XX"
+
+            elif dev['product_id'] == 0x0139:
+                detected_device = "CM108AH"
+
+            elif dev['product_id'] == 0x013a:
+                detected_device = "CM119A"
+
+            elif dev['product_id'] == 0x0013:
+                detected_device = "CM119B"
+
+            elif dev['product_id'] == 0x0012:
+                detected_device = "CM108B"
+
+        elif (dev['vendor_id'] == 0x1209 and dev['product_id'] == 0x7388):
+            detected_device = "AIOC"
+
+        #JMTek chips
+        elif dev['vendor_id'] == 0x0c76:
+            if (dev['product_id'] == 0x1607) or (dev['product_id'] == 0x160b):
+                detected_device = "SSS1623"                
+
+            elif dev['product_id'] == 0x1605:
+                detected_device = "SSS1621"
+ 
+        if detected_device != "":
+            print(detected_device +  " | VID=" + hex(dev['vendor_id']) + " | PID=" + hex(dev['product_id']) +" | NAME=" + dev['product_string'] + " | SN=" + dev['serial_number'])
+
+    sys.exit()
 
 #check we have a serial port defined
 if args.serial is None:
