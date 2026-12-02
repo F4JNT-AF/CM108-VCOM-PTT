@@ -44,6 +44,9 @@ elif args.device == "CM119B":
 elif args.device == "AIOC":
     CM1XX_VID = 0x1209
     CM1XX_PID = 0x7388
+elif args.device == "SSS1621":
+    CM1XX_VID = 0x0C76
+    CM1XX_PID = 0x1605
 else:
     print("Unrecognised chip type! Exiting now.")
     sys.exit()
