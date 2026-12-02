@@ -27,8 +27,8 @@ if args.serial is None:
     sys.exit() 
 
 if (args.vid is not None) and (args.pid is not None):
-    CM1XX_VID = args.vid
-    CM1XX_PID = args.pid
+    CM1XX_VID = int(args.vid, 16)
+    CM1XX_PID = int(args.pid, 16)
 elif args.device == "CM108B":
     CM1XX_VID = 0x0D8C
     CM1XX_PID = 0x0012
