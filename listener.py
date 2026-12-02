@@ -17,7 +17,7 @@ parser.add_argument("-p","--pid", help="Target device PID. Overrides chip select
 parser.add_argument("-s", "--serial", help="Serial port to use.")
 parser.add_argument("-g", "--gpio", default=3, help="GPIO pin to use. Can be: 1, 2, 3, 4. Defaults to 3.")
 parser.add_argument("-q", "--query_ms", default=5, help="Query delay in ms. Defaults to 5.")
-parser.add_argument("-m", "--message", action="store_true", help="PTT ON and PTT OFF messages")
+parser.add_argument("-n", "--no_message", action="store_true", help="PTT ON and PTT OFF messages")
 
 args = parser.parse_args()
 
@@ -74,11 +74,11 @@ while 1:
     if cts_status and not PTT_status:
         CM1XX_USB.write(message_PTT_start[GPIO-1])
         PTT_status = True
-        if args.message is not None: print("PTT ON")
+        if not(args.no_message): print("PTT ON")
 
     if not cts_status and PTT_status:
         CM1XX_USB.write(bytearray(b'\x00\x00\x00\x00\x00'))
         PTT_status = False
-        if args.message is not None: print("PTT OFF")   
+        if not(args.no_message): print("PTT OFF")   
     
     time.sleep(delay_ms)
